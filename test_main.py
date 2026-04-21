@@ -7,7 +7,8 @@ def test_ping_endpoint():
         sensor_payload = {
             "temp": 35.5,
             "humidity": 40.0,
-            "soil_moisture": 20.0
+            "soil_moisture": 20.0,
+            "light": 2000.0
         }
         
         response = client.post("/ping", json=sensor_payload)

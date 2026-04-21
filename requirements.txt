@@ -3,5 +3,8 @@ uvicorn
 pydantic
 joblib
 scikit-learn
-httpx
 pytest
+openmeteo-requests
+requests-cache
+retry-requests
+httpx

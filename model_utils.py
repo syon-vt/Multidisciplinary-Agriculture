@@ -16,11 +16,12 @@ def generate_synthetic_data(num_samples=1000):
     y = []
     for _ in range(num_samples):
         temp = random.uniform(10.0, 45.0)
-        humidity = random.uniform(10.0, 90.0)
-        soil_moisture = random.uniform(5.0, 95.0)
+        humidity = random.uniform(20.0, 90.0)
+        soil_moisture = random.uniform(0.0, 100.0)
+        light = random.uniform(0.0, 4095.0)
         weather_code = random.randint(0, 2)
         
-        base_water = 250.0 - (soil_moisture * 2.0) + (temp * 3.0)
+        base_water = 250.0 - (soil_moisture * 2.0) + (temp * 3.0) + (light * 0.01)
         if weather_code == 2:  # rain
             base_water -= 100.0
         elif weather_code == 0:  # sunny
@@ -30,7 +31,7 @@ def generate_synthetic_data(num_samples=1000):
         irrigation += random.uniform(-10, 10)
         irrigation = max(0.0, min(500.0, irrigation))
         
-        X.append([temp, humidity, soil_moisture, float(weather_code)])
+        X.append([temp, humidity, soil_moisture, light, float(weather_code)])
         y.append(irrigation)
         
     return np.array(X), np.array(y)
