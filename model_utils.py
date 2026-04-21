@@ -19,19 +19,19 @@ def generate_synthetic_data(num_samples=1000):
         humidity = random.uniform(20.0, 90.0)
         soil_moisture = random.uniform(0.0, 100.0)
         light = random.uniform(0.0, 4095.0)
-        weather_code = random.randint(0, 2)
+        weather_code = random.choice([0.0, 1.0, 2.0])
         
         base_water = 250.0 - (soil_moisture * 2.0) + (temp * 3.0) + (light * 0.01)
-        if weather_code == 2:  # rain
+        if weather_code == 2.0:  # Rain
             base_water -= 100.0
-        elif weather_code == 0:  # sunny
+        elif weather_code == 0.0:  # Clear/Sunny
             base_water += 50.0
             
         irrigation = max(0.0, min(500.0, base_water))
         irrigation += random.uniform(-10, 10)
         irrigation = max(0.0, min(500.0, irrigation))
         
-        X.append([temp, humidity, soil_moisture, light, float(weather_code)])
+        X.append([temp, humidity, soil_moisture, light, weather_code])
         y.append(irrigation)
         
     return np.array(X), np.array(y)
@@ -59,8 +59,8 @@ def parse_weather_condition(condition: str) -> float:
     """Map string conditions to numbers for the model"""
     cond = condition.lower()
     if 'rain' in cond or 'storm' in cond or 'drizzle' in cond:
-        return 2.0  # Rain predicted
+        return 2.0  # Rain
     elif 'cloud' in cond or 'mist' in cond:
         return 1.0  # Cloudy
     else:
-        return 0.0  # Clear or default
+        return 0.0  # Clear/Sunny

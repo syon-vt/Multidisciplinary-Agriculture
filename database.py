@@ -23,6 +23,7 @@ def init_db():
             water_pumped REAL DEFAULT 0.0
         )
     ''')
+    c.execute('CREATE INDEX IF NOT EXISTS idx_timestamp ON history(timestamp DESC)')
     c.execute("PRAGMA table_info(history)")
     columns = [col[1] for col in c.fetchall()]
     if 'light' not in columns:
